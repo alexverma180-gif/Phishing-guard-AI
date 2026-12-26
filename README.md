@@ -20,7 +20,7 @@ PhishGuard AI is a novel, multi-modal phishing detection system that combines UR
 
 ## 🚀 Quick Start
 ```bash
-git clone https://github.com/yourusername/PhishGuard-AI.git
+git clone https://github.com/alexverma180-gif/Phishing-guard-AI.git
 cd PhishGuard-AI
 pip install -r requirements.txt
 chmod +x setup.sh
