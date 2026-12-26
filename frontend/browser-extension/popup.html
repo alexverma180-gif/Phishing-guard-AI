@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard AI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="logo">🛡️</div>
+      <h1>PhishGuard AI</h1>
+      <p class="subtitle">Adaptive Multi-Modal Phishing Detection</p>
+    </div>
+    <div class="status-card" id="statusCard">
+      <div class="status-indicator" id="statusIndicator">
+        <span class="status-dot" id="statusDot"></span>
+        <span id="statusText">Checking...</span>
+      </div>
+      <div class="current-url" id="currentUrl">Loading...</div>
+    </div>
+    <div class="result-card" id="resultCard" style="display: none;">
+      <div class="verdict" id="verdict"></div>
+      <div class="confidence-bar"><div class="confidence-fill" id="confidenceFill"></div></div>
+      <div class="confidence-text" id="confidenceText"></div>
+      <div class="details" id="details"></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" id="checkBtn">🔍 Check Current Page</button>
+      <button class="btn btn-secondary" id="toggleBtn">⏸️ Pause Protection</button>
+      <button class="btn btn-outline" id="dashboardBtn">📊 Dashboard</button>
+    </div>
+    <div class="stats" id="stats">
+      <div class="stat-item"><span class="stat-value" id="totalDetections">0</span><span class="stat-label">Total Checks</span></div>
+      <div class="stat-item"><span class="stat-value" id="phishingBlocked">0</span><span class="stat-label">Threats Blocked</span></div>
+    </div>
+    <div class="footer"><p>PhishGuard AI v1.0.0</p><p class="powered-by">Powered by Multi-Modal AI</p></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

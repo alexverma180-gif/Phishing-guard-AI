@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  phishguard-api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app/backend
+      - ./models:/app/models
+      - ./datasets:/app/datasets
+    environment:
+      - DATABASE_URL=sqlite:///phishguard.db
+      - LOG_LEVEL=INFO
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  phishguard-dashboard:
+    image: nginx:alpine
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend/dashboard:/usr/share/nginx/html:ro
+    depends_on:
+      - phishguard-api
+    restart: unless-stopped
